@@ -65,7 +65,7 @@ function getShardCount(defaultShardCount) {
 }
 
 function getReplicationFactor(defaultReplicationFactor) {
-  if (!isCluster && options.singleShard) {
+  if (options.singleShard) {
     const leaderReplicationFactor = db._graphs.properties().replicationFactor;
     if (typeof leaderReplicationFactor === 'number') {
       return leaderReplicationFactor;
